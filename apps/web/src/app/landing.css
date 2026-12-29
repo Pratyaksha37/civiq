@@ -1,0 +1,510 @@
+/*
+ * Landing page layout. Motion is driven by GSAP (components/landing); this
+ * file owns layout and resting states. Colours come from design-system.css.
+ *
+ * Structure: one bold hero block, a short statement, alternating bands for
+ * each idea, illustrated step cards, a closing call to action.
+ */
+
+/* Pre-paint: only the illustration and scroll reveals start hidden, and only
+   for people who allow motion. CSS reveals them if scripts never run. */
+.motion:not(.motion-ready) .lp :is(.lp-hero-art, [data-reveal]),
+.motion:not(.motion-ready) .lp [data-stagger] > * {
+  opacity: 0;
+  animation: lp-fallback-reveal 1ms 2.5s forwards;
+}
+@keyframes lp-fallback-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+.lp h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* A highlighter label: short, amber, used once per section. */
+.lp-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffe58a;
+  color: #221a16;
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.button-dark {
+  background: #221a16;
+  border: 2px solid #221a16;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-dark:hover {
+    background: #3a2c25;
+    border-color: #3a2c25;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .button-dark {
+    background: #f6eee6;
+    border-color: #f6eee6;
+    color: #221a16;
+  }
+}
+
+/* ---------- Hero block ---------- */
+.lp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  margin-top: 16px;
+  padding: 64px 32px 64px 64px;
+  border-radius: 28px;
+  background: var(--hero);
+  color: var(--hero-text);
+  overflow: hidden;
+}
+.lp-hero h1 {
+  max-width: 11ch;
+  color: #ffffff;
+  font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.lp-lead {
+  max-width: 30rem;
+  margin-top: 24px;
+  color: var(--hero-muted);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+.lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.lp-hero-actions .button {
+  min-height: 54px;
+  padding-inline: 24px;
+  font-size: 1.0625rem;
+}
+.lp-button-ghost {
+  background: transparent;
+  border: 2px solid rgb(255 255 255 / 55%);
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lp-button-ghost:hover {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 8%);
+  }
+}
+.lp-hero-note {
+  margin-top: 22px;
+  color: var(--hero-muted);
+  font-size: 0.9375rem;
+}
+.lp-hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 560px;
+  justify-self: end;
+}
+
+/* ---------- Statement ---------- */
+.lp-statement {
+  padding-block: 112px 104px;
+  text-align: center;
+}
+.lp-statement p {
+  max-width: 34rem;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+/* ---------- Bands ---------- */
+.lp-band {
+  padding-block: 104px;
+  background: var(--surface);
+}
+.lp-center-head {
+  max-width: 44rem;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+.lp-center-action {
+  margin-top: 48px;
+  text-align: center;
+}
+.lp-center-action .button {
+  min-height: 54px;
+  padding-inline: 28px;
+  font-size: 1.0625rem;
+}
+
+/* ---------- Steps ---------- */
+.lp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-step {
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: var(--card);
+}
+.lp-step-art {
+  border-bottom: 2px solid var(--ink);
+  line-height: 0;
+}
+.lp-step-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lp-step-copy {
+  padding: 24px 26px 30px;
+}
+.lp-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+.lp-step h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.lp-step p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Status story ---------- */
+.lp-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  padding-block: 112px;
+}
+.lp-status-copy p {
+  max-width: 30rem;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.lp-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 18px;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.lp-demo {
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: #fde9b0;
+}
+.lp-demo-phone {
+  width: min(300px, 100%);
+  padding: 12px;
+  border: 3px solid #221a16;
+  border-radius: 38px;
+  background: #221a16;
+  box-shadow: 10px 10px 0 rgb(34 26 22 / 18%);
+}
+.lp-demo-screen {
+  position: relative;
+  padding: 34px 20px 26px;
+  border-radius: 28px;
+  background: #fffaf3;
+  color: #221a16;
+}
+.lp-demo-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 64px;
+  height: 8px;
+  border-radius: 4px;
+  background: #221a16;
+  transform: translateX(-50%);
+}
+.lp-demo-ref {
+  color: #5c4e45;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.lp-demo-title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.lp-demo-steps {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-demo-track,
+.lp-demo-fill {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: #efe3d6;
+}
+.lp-demo-fill {
+  background: #a63a1c;
+  transform-origin: top;
+}
+.lp-demo-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6a5c52;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+.lp-demo-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border: 2.5px solid #dfcfbf;
+  border-radius: 50%;
+  background: #fffaf3;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.lp-demo-steps li[data-state='done'] {
+  color: #221a16;
+}
+.lp-demo-steps li[data-state='done'] .lp-demo-dot {
+  border-color: #a63a1c;
+  background: #a63a1c;
+  box-shadow: inset 0 0 0 3px #fffaf3;
+}
+
+/* ---------- Categories ---------- */
+.lp-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-category {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  padding: 20px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lp-category:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+    text-decoration: none;
+  }
+}
+.lp-category:active {
+  transform: scale(0.98);
+}
+.lp-glyph {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.lp-category-text {
+  display: grid;
+  gap: 4px;
+}
+.lp-category-text strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.lp-category-text span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- Community preview ---------- */
+.lp .public-preview {
+  padding-block: 104px 24px;
+}
+
+/* ---------- Closing call to action ---------- */
+.lp-cta {
+  padding-block: 80px 104px;
+}
+.lp-cta-inner {
+  padding: 72px 32px;
+  border-radius: 28px;
+  background: var(--brand);
+  color: #221a16;
+  text-align: center;
+}
+.lp-cta h2 {
+  color: #221a16;
+}
+.lp-cta p {
+  margin-top: 14px;
+  color: #221a16;
+  font-size: 1.125rem;
+}
+.lp-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.lp-cta-actions .button {
+  min-height: 54px;
+  padding-inline: 26px;
+  font-size: 1.0625rem;
+}
+.lp-cta .button-dark {
+  background: #221a16;
+  border-color: #221a16;
+  color: #ffffff;
+}
+.lp-cta .button-outline {
+  background: transparent;
+  border-color: #221a16;
+  color: #221a16;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .lp-hero {
+    padding: 48px 24px 48px 40px;
+  }
+  .lp-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 959px) {
+  .lp-hero {
+    grid-template-columns: 1fr;
+    padding: 44px 28px 12px;
+  }
+  .lp-hero h1 {
+    max-width: 13ch;
+  }
+  .lp-hero-art {
+    justify-self: center;
+  }
+  .lp-steps {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .lp-status {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .lp-hero {
+    margin-top: 8px;
+    padding: 36px 22px 8px;
+    border-radius: 22px;
+  }
+  .lp-hero h1 {
+    font-size: clamp(2.375rem, 11vw, 3.25rem);
+  }
+  .lp-lead {
+    font-size: 1.0625rem;
+  }
+  .lp-hero-actions .button {
+    flex: 1 1 100%;
+  }
+  .lp-statement {
+    padding-block: 72px 64px;
+  }
+  .lp-statement p {
+    font-size: 1.0625rem;
+  }
+  .lp-band {
+    padding-block: 72px;
+  }
+  .lp-center-head {
+    margin-bottom: 36px;
+  }
+  .lp-status {
+    padding-block: 72px;
+  }
+  .lp-demo {
+    padding: 32px 16px;
+    border-radius: 22px;
+  }
+  .lp-categories {
+    grid-template-columns: 1fr;
+  }
+  .lp-cta {
+    padding-block: 56px 72px;
+  }
+  .lp-cta-inner {
+    padding: 48px 22px;
+    border-radius: 22px;
+  }
+  .lp-cta-actions .button {
+    flex: 1 1 100%;
+  }
+}
