@@ -1,0 +1,1123 @@
+/*
+ * Civiq design system v3 — loaded after globals.css, which keeps structure.
+ *
+ * Direction: calm, trustworthy, public-service clarity. Light paper-blue
+ * surfaces, one civic blue for actions, semantic status colours, flat cards
+ * with hairline borders and quiet shadows. No glows, no gradients on
+ * controls, no texture. Real photography carries the emotion; the interface
+ * stays out of the way.
+ *
+ * Every colour pair below was measured: body text >= 7:1, secondary text
+ * >= 4.5:1, control edges and focus >= 3:1, in both themes.
+ */
+
+/*
+ * Palette v5, brick and sunflower: warm cream paper, brick-red hero and
+ * links, sunflower-yellow actions with ink outlines.
+ * Measured: body text >= 14.5:1, secondary text >= 5.4:1, control edges
+ * >= 3.8:1, in both themes.
+ */
+:root {
+  --background: #fdf8f2;
+  --surface: #f5ebdf;
+  --card: #ffffff;
+  --input: #ffffff;
+  --ink: #221a16;
+  --muted: #5c4e45;
+  --subtle: #6a5c52;
+  --line: #efe3d6;
+  --line-strong: #dfcfbf;
+  --control-border: #8c7b6f;
+
+  /* Primary actions: sunflower with ink text and an ink edge, like a road sign. */
+  --brand: #ffcf3d;
+  --brand-hover: #ffc31a;
+  --brand-press: #f2b400;
+  --on-brand: #221a16;
+  /* Text-level accent (links, labels, focus): brick red. */
+  --link: #a63a1c;
+  --brand-soft: #fbe4d8;
+  --brand-ink: #86301a;
+  --accent: var(--brand);
+  --on-accent: var(--on-brand);
+  --accent-edge: var(--ink);
+
+  --success: #0e7a4c;
+  --success-soft: #e2f5ea;
+  --warning: #8a4f06;
+  --warning-soft: #fdf0d8;
+  --error: #b42318;
+  --error-bg: #fdecea;
+  --info: #0b6a8a;
+  --info-soft: #e0f2f7;
+
+  --hero: #8a301b;
+  --hero-text: #fff6ea;
+  --hero-muted: #f6cdb9;
+  --hero-line: rgb(255 255 255 / 16%);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-xs: 0 1px 2px rgb(34 26 22 / 6%);
+  --shadow-sm: 0 2px 8px rgb(34 26 22 / 6%);
+  --shadow-md: 0 8px 24px rgb(34 26 22 / 8%);
+  --shadow-lg: 0 16px 40px rgb(34 26 22 / 12%);
+  --highlight: 0 0 #0000;
+  --focus: var(--link);
+  --ring: 0 0 0 2px var(--card), 0 0 0 4px var(--focus);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+@media (prefers-color-scheme: dark) {
+  /* Every token overridden above must be redeclared here. */
+  :root {
+    --background: #17110e;
+    --surface: #221915;
+    --card: #1c1511;
+    --input: #1c1511;
+    --ink: #f6eee6;
+    --muted: #c4b3a6;
+    --subtle: #ad9b8e;
+    --line: #33261f;
+    --line-strong: #45352b;
+    --control-border: #8c786a;
+    --link: #ff9d7c;
+    --brand-soft: #3e2117;
+    --brand-ink: #ffc2a9;
+    --accent-edge: #221a16;
+    --success: #5fd49c;
+    --success-soft: #11301f;
+    --warning: #f2b45c;
+    --warning-soft: #33240e;
+    --error: #ff8f85;
+    --error-bg: #3a1715;
+    --info: #6cc7e6;
+    --info-soft: #0e2a35;
+    --hero: #5e2414;
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-sm: 0 2px 8px rgb(0 0 0 / 35%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 40%);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 50%);
+  }
+}
+
+/* ---------- Base ---------- */
+body {
+  background: var(--background);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+::selection {
+  background: #ffe58a;
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+a {
+  text-underline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.site-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.site-header-bar .site-header {
+  height: 68px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header-bar .wordmark {
+  font-size: 1.875rem;
+  color: var(--ink);
+}
+.site-header nav {
+  gap: 24px;
+}
+.site-header nav .nav-link {
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 150ms ease;
+}
+.site-header nav .nav-link-strong {
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header nav .nav-link:hover {
+    color: var(--link);
+    text-decoration: none;
+  }
+}
+.back-home {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 600;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .back-home:hover {
+    color: var(--ink);
+    background: var(--surface);
+    text-decoration: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  box-shadow: none;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+/* .button-lime is the historical class name for the primary action. */
+.button-lime,
+.button-primary {
+  background: var(--brand);
+  border: 2px solid #221a16;
+  color: var(--on-brand);
+}
+.button-outline {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.button-small {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 10px;
+}
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-lime:hover:not(:disabled),
+  .button-primary:hover:not(:disabled) {
+    background: var(--brand-hover);
+  }
+  .button-outline:hover:not(:disabled) {
+    background: var(--surface);
+  }
+}
+.button-lime:active:not(:disabled),
+.button-primary:active:not(:disabled) {
+  background: var(--brand-press);
+}
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.icon-button {
+  border-radius: 10px;
+  border-color: var(--control-border);
+  background: var(--card);
+  transition: transform 160ms var(--ease-out);
+}
+.icon-button:active {
+  transform: scale(0.95);
+}
+.text-button {
+  color: var(--link);
+  font-weight: 650;
+}
+
+/* ---------- Fields ---------- */
+.field input,
+.field select,
+.field textarea {
+  /* 16px text stops mobile browsers zooming in on focus. */
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  border-color: var(--control-border);
+  background: var(--input);
+  box-shadow: none;
+  font-size: 1rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.field select {
+  /* Long option labels truncate inside the box instead of widening it. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (hover: hover) and (pointer: fine) {
+  .field input:hover:not(:focus),
+  .field select:hover:not(:focus),
+  .field textarea:hover:not(:focus) {
+    border-color: var(--ink);
+  }
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: var(--ring);
+}
+.field label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.upload-target {
+  border: 1.5px dashed var(--control-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 16px;
+  background: var(--surface);
+  transition: border-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .upload-target:hover {
+    border-color: var(--link);
+  }
+}
+.checkbox-label input {
+  accent-color: var(--link);
+}
+
+/* ---------- Page headings ---------- */
+.page-heading {
+  margin-bottom: 32px;
+}
+.page-heading .section-kicker,
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--link);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.page-heading .section-kicker::before {
+  content: none;
+}
+.page-heading h1,
+.track-panel h1,
+.success-panel h1,
+.prose-panel h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.page-heading > p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ---------- Surfaces ---------- */
+.panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.panel h2 {
+  font-size: 1.3125rem;
+  letter-spacing: -0.025em;
+}
+.notice {
+  border: 1px solid color-mix(in srgb, var(--link) 25%, var(--line));
+  border-radius: var(--radius-lg);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+.empty-state {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+}
+.loading-state h1 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.tracking-secret {
+  padding: 16px;
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.map-wrap .issue-map,
+.issue-map {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+.panel:not(.prose-panel) > h1 {
+  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+.workspace {
+  padding-top: 20px;
+}
+
+/* ---------- Filters (Explore reports) ----------
+ * A responsive grid instead of one long row: each control gets at least
+ * 180px, so option text is never clipped, and rows wrap on narrow screens.
+ */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.filter-bar > * {
+  min-width: 0;
+}
+.filter-bar .field {
+  margin: 0;
+}
+.filter-bar .field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+}
+.filter-bar .button {
+  width: 100%;
+}
+
+/* Report list filters: search on one row, refinements below it. */
+.list-filters {
+  grid-template-columns: 1fr auto;
+}
+.list-filters .button {
+  width: auto;
+}
+.list-filters .filter-toggle {
+  display: none;
+}
+.list-filters .filter-more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 20px 0 16px;
+}
+.list-toolbar .result-count {
+  margin: 0 auto 0 0;
+}
+.is-refreshing {
+  opacity: 0.6;
+  transition: opacity 150ms ease;
+}
+
+/* ---------- Report cards and status ---------- */
+.issue-list {
+  gap: 16px;
+}
+.issue-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.issue-card h3 {
+  font-size: 1.1875rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .issue-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+  }
+}
+.issue-card:active {
+  transform: scale(0.99);
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+.status-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Semantic colours. The text label always carries the meaning too. */
+.status-open {
+  background: var(--info-soft);
+  color: var(--info);
+}
+.status-triaged,
+.status-inspected {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.status-in_progress,
+.status-fixed_pending_citizen {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.status-citizen_confirmed {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.status-reopened {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* ---------- Segmented controls (workspace nav, dashboard tabs) ---------- */
+.seg {
+  position: relative;
+  isolation: isolate;
+}
+.seg-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--link) 35%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.seg.seg-ready [aria-current='page'],
+.seg.seg-ready [aria-pressed='true'] {
+  background: transparent;
+}
+.workspace-nav,
+.dashboard-tabs {
+  padding: 6px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.workspace-nav a,
+.dashboard-tabs button {
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 150ms ease;
+}
+.workspace-nav a[aria-current='page'],
+.dashboard-tabs button[aria-pressed='true'] {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-nav a:hover,
+  .dashboard-tabs button:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .workspace-nav a[aria-current='page']:hover,
+  .dashboard-tabs button[aria-pressed='true']:hover {
+    color: var(--brand-ink);
+  }
+}
+
+/* ---------- Analytics ---------- */
+.metric-grid > div {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.metric-grid dd {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Timeline and evidence ---------- */
+.timeline-node {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--link);
+  background: var(--card);
+  box-shadow: none;
+}
+.timeline li:not(:last-child)::after {
+  left: 6px;
+  background: var(--line-strong);
+}
+.evidence-photo img {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Account panels ---------- */
+.account-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.account-footer {
+  font-size: 0.8125rem;
+}
+
+/* ---------- Inner-page motion ---------- */
+.page-motion {
+  display: contents;
+}
+/*
+ * Mirrors enterSelector in components/motion/page-motion.tsx. Hidden only
+ * before GSAP takes over on a fresh load; revealed by CSS if scripts fail.
+ */
+.motion:not(.motion-ready)
+  .page-motion
+  :is(
+    .page-heading > *,
+    .panel,
+    .notice,
+    .filter-bar,
+    .dashboard-tabs,
+    .issue-list > li,
+    .empty-state,
+    .metric-grid > div,
+    .timeline > li,
+    .evidence-photo,
+    .success-panel > *,
+    .map-wrap,
+    .user-list > li,
+    .management-list > li,
+    .account-panel
+  ) {
+  opacity: 0;
+  animation: ds-fallback-reveal 1ms 2.5s forwards;
+}
+@keyframes ds-fallback-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Phones (Android and iOS) ---------- */
+@media (max-width: 767px) {
+  .site-header-bar .site-header {
+    height: 60px;
+  }
+  .site-header-bar .wordmark {
+    font-size: 1.625rem;
+  }
+  .panel {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+  .filter-bar:not(.list-filters) .button {
+    grid-column: 1 / -1;
+  }
+  /* Phones: search stays visible; the other filters open on demand. */
+  .list-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .list-filters .filter-search {
+    grid-column: 1 / -1;
+  }
+  .list-filters .filter-toggle {
+    display: inline-flex;
+  }
+  .list-filters .filter-more {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .list-filters.is-open .filter-more {
+    display: grid;
+  }
+  /*
+   * Workspace navigation becomes an app-style bottom tab bar: all four
+   * destinations stay visible and within thumb reach, instead of a strip
+   * that scrolls sideways off the screen.
+   */
+  .workspace-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--card) 96%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 -4px 16px rgb(34 26 22 / 6%);
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .workspace-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    padding: 6px 2px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+  .workspace-nav a svg {
+    width: 22px;
+    height: 22px;
+  }
+  .workspace-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .account-footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Inclusive display preferences ---------- */
+
+/* People who ask their system for more contrast get stronger text and edges. */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+    --subtle: var(--ink);
+    --line: var(--control-border);
+    --line-strong: var(--control-border);
+  }
+}
+
+/*
+ * Windows High Contrast and other forced-colour modes drop backgrounds and
+ * shadows, which is how the active tab, badges and focus are drawn. Give each
+ * a real border or outline in system colours instead.
+ */
+@media (forced-colors: active) {
+  .seg-indicator {
+    border: 2px solid Highlight;
+    background: none;
+  }
+  .workspace-nav a[aria-current='page'],
+  .dashboard-tabs button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .button,
+  .status-badge,
+  .field input,
+  .field select,
+  .field textarea {
+    border: 1px solid CanvasText;
+  }
+  .button:focus-visible,
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .status-badge::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* ---------- Touch targets ----------
+ * WCAG 2.2 asks for at least 24px; 44px is the comfortable size for thumbs,
+ * shaky hands and older residents. Standalone links get a tall hit area
+ * without changing how they look. Links inside sentences are exempt.
+ */
+.workspace-nav a,
+.back-home,
+.auth-links a,
+.account-footer a,
+.site-footer-links a,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.text-button {
+  min-width: 44px;
+  justify-content: center;
+}
+.label-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.password-toggle {
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+}
+.checkbox-label input {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+}
+/* Only the links still shown on phones; the rest stay hidden by globals.css. */
+.site-header nav .nav-link-strong,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.service-status > summary,
+.service-status .button {
+  min-height: 44px;
+}
+
+/* ---------- Brand mark ---------- */
+.brand-dot {
+  background: var(--link);
+  border-radius: 50%;
+}
+
+/* ---------- Sign in, create account, password reset ----------
+ * A real street photo with three plain promises beside a focused form.
+ * The photo is decoration (empty alt); the copy carries the meaning.
+ */
+.auth-shell {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  margin-block: 8px 24px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.auth-story {
+  justify-content: space-between;
+  gap: 24px;
+  padding: 44px 40px 32px;
+  background: var(--hero);
+}
+.auth-art {
+  order: 2;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-inline: auto;
+}
+.auth-story-copy {
+  position: relative;
+  color: #ffffff;
+}
+.auth-story h2 {
+  max-width: 14ch;
+  color: #ffffff;
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.story-process {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-process li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hero-muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.story-process svg {
+  flex: none;
+  color: #ffcf3d;
+}
+.auth-content {
+  padding: 56px;
+}
+.auth-panel {
+  max-width: 420px;
+}
+.auth-panel h1 {
+  margin-bottom: 10px;
+  font-size: clamp(1.875rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+.form-intro {
+  margin-bottom: 28px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.auth-panel .field input {
+  font-size: 1rem;
+}
+.auth-panel .field input::placeholder {
+  font-size: 1rem;
+}
+.auth-panel form .button {
+  min-height: 52px;
+  background: var(--brand);
+  border: 2px solid #221a16;
+  color: var(--on-brand);
+  font-size: 1rem;
+}
+.auth-panel .auth-guest {
+  width: 100%;
+  min-height: 52px;
+  font-size: 0.9375rem;
+}
+.form-divider {
+  margin-block: 22px;
+  font-size: 0.8125rem;
+}
+.auth-links {
+  margin-top: 22px;
+  font-size: 0.9375rem;
+}
+.auth-links a {
+  color: var(--link);
+}
+.form-error,
+.field-help {
+  font-size: 0.875rem;
+}
+.form-privacy {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.form-privacy svg {
+  color: var(--success);
+}
+@media (max-width: 959px) {
+  .auth-shell {
+    display: block;
+    min-height: 0;
+  }
+  .auth-story {
+    display: none;
+  }
+  .auth-content {
+    padding: 40px 32px;
+  }
+}
+@media (max-width: 767px) {
+  .auth-shell {
+    margin-block: 4px 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .auth-content {
+    padding: 16px 0 8px;
+  }
+  .auth-panel h1 {
+    font-size: 1.875rem;
+  }
+}
+
+/* ---------- Report: choose how to report ---------- */
+.report-mode h2 {
+  margin-bottom: 6px;
+}
+.report-mode-help {
+  max-width: 60ch;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.report-form fieldset:disabled {
+  opacity: 0.6;
+}
+
+/* ---------- Select menus ----------
+ * Every select uses one custom chevron with room around it, instead of the
+ * browser arrow that sits flush against the border (and differs on Android).
+ */
+select:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%2346546a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+select:not([multiple]):disabled {
+  cursor: not-allowed;
+}
+@media (prefers-color-scheme: dark) {
+  select:not([multiple]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23a8b4c7' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+@media (forced-colors: active) {
+  select:not([multiple]) {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background-image: none;
+  }
+}
+
+/* Map pin hover titles. */
+.map-tooltip .maplibregl-popup-content {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.map-tooltip .maplibregl-popup-tip {
+  display: none;
+}
+
+/* Landing header menu for phones. */
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+.mobile-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+.mobile-menu summary:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.mobile-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.mobile-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.mobile-menu-panel a:hover,
+.mobile-menu-panel a:focus-visible {
+  background: var(--surface);
+}
+@media (max-width: 767px) {
+  .mobile-menu {
+    display: block;
+  }
+  .site-header nav .nav-link-strong {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .mobile-menu summary,
+  .mobile-menu-panel {
+    border: 1px solid CanvasText;
+  }
+}
